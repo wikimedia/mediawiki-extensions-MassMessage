@@ -158,4 +158,71 @@ class ApiEditMassMessageListTest extends MassMessageApiTestCase {
 		] ];
 		$this->assertEquals( $expected, $result[0] );
 	}
+
+	public function testCustomSummary() {
+		$sysop = $this->getTestSysop()->getUser();
+		$customSummary = 'Added [[User talk:Fancy Refrigerator]] (userRightsManager)';
+		$result = $this->doApiRequestWithToken( [
+			'action' => 'editmassmessagelist',
+			'spamlist' => self::$spamlist,
+			'add' => 'User talk:Fancy Refrigerator',
+			'summary' => $customSummary,
+		], null, $sysop );
+
+		$expected = [ 'editmassmessagelist' => [
+			'result' => 'Success',
+			'added' => [
+				[ 'title' => 'User talk:Fancy Refrigerator', 'missing' => '' ],
+			],
+		] ];
+		$this->assertEquals( $expected, $result[0] );
+
+		$rev = $this->getServiceContainer()->getRevisionLookup()
+			->getRevisionByTitle( Title::makeTitle( NS_MAIN, self::$spamlist ) );
+		$this->assertSame( $customSummary, $rev->getComment()->text );
+	}
+
+	public function testEmptySummaryFallsBackToGenerated() {
+		$sysop = $this->getTestSysop()->getUser();
+		$result = $this->doApiRequestWithToken( [
+			'action' => 'editmassmessagelist',
+			'spamlist' => self::$spamlist,
+			'add' => 'User talk:GeneratedSummaryTarget',
+			'summary' => '',
+		], null, $sysop );
+
+		$this->assertSame( 'Success', $result[0]['editmassmessagelist']['result'] );
+
+		$rev = $this->getServiceContainer()->getRevisionLookup()
+			->getRevisionByTitle( Title::makeTitle( NS_MAIN, self::$spamlist ) );
+		// Empty summary should not override the generated one
+		$this->assertNotSame( '', $rev->getComment()->text );
+		$this->assertStringContainsString(
+			'GeneratedSummaryTarget',
+			$rev->getComment()->text
+		);
+	}
+
+	public function testWhitespaceOnlySummaryFallsBackToGenerated() {
+		$sysop = $this->getTestSysop()->getUser();
+		$result = $this->doApiRequestWithToken( [
+			'action' => 'editmassmessagelist',
+			'spamlist' => self::$spamlist,
+			'add' => 'User talk:WhitespaceSummaryTarget',
+			'summary' => '  ',
+		], null, $sysop );
+
+		$this->assertSame( 'Success', $result[0]['editmassmessagelist']['result'] );
+
+		$rev = $this->getServiceContainer()->getRevisionLookup()
+			->getRevisionByTitle( Title::makeTitle( NS_MAIN, self::$spamlist ) );
+		// Whitespace-only summary is trimmed to empty and must not override the generated one
+		// (action=edit would also trim, otherwise producing an empty summary).
+		$this->assertNotSame( '', $rev->getComment()->text );
+		$this->assertNotSame( '  ', $rev->getComment()->text );
+		$this->assertStringContainsString(
+			'WhitespaceSummaryTarget',
+			$rev->getComment()->text
+		);
+	}
 }

@@ -135,7 +135,12 @@ class ApiEditMassMessageList extends ApiBase {
 
 		// Make an edit only if there are added or removed pages, or the description changed
 		if ( $added || $removed || $descriptionChanged ) {
-			$summary = $this->getEditSummary( $added, $removed, $descriptionChanged );
+			$customSummary = trim( $data['summary'] ?? '' );
+			if ( $customSummary !== '' ) {
+				$summary = $customSummary;
+			} else {
+				$summary = $this->getEditSummary( $added, $removed, $descriptionChanged );
+			}
 			$editResult = MassMessageListContentHandler::edit(
 				$spamlist,
 				$description,
@@ -319,6 +324,9 @@ class ApiEditMassMessageList extends ApiBase {
 				ParamValidator::PARAM_TYPE => 'boolean',
 				ParamValidator::PARAM_DEFAULT => false
 			],
+			'summary' => [
+				ParamValidator::PARAM_TYPE => 'string',
+			],
 		] + $this->getWatchlistParams() + [ 'token' => null ];
 	}
 
@@ -345,7 +353,10 @@ class ApiEditMassMessageList extends ApiBase {
 				=> 'apihelp-editmassmessagelist-example-1',
 			'action=editmassmessagelist&spamlist=Example' .
 			'&description=FooBor%20delivery%20services&token=TOKEN'
-				=> 'apihelp-editmassmessagelist-example-2'
+				=> 'apihelp-editmassmessagelist-example-2',
+			'action=editmassmessagelist&spamlist=Example&add=User%20talk%3AFoo' .
+			'&summary=Custom%20summary&token=TOKEN'
+				=> 'apihelp-editmassmessagelist-example-3'
 		];
 	}
 
