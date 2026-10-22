@@ -19,7 +19,7 @@ use Wikimedia\Rdbms\SelectQueryBuilder;
  * - This relies on direct database queries since ct_params is not exposed
  * 	 through the API.
  * - This only works for wikitext talk pages since we don't attach the
- *   change tag for either Flow or LQT.
+ *   change tag for Flow.
  */
 class DedupeHelper {
 

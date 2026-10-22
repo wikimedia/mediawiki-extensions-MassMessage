@@ -40,12 +40,8 @@ abstract class MassMessageTestCase extends MediaWikiIntegrationTestCase {
 	}
 
 	protected function setUp(): void {
-		global $wgLqtPages;
 		parent::setUp();
 		$this->setMwGlobals( 'wgConf', self::getTestSiteConfiguration() );
-		$proj = $this->getServiceContainer()->getContentLanguage()
-			->getFormattedNsText( NS_PROJECT );
-		$wgLqtPages[] = $proj . ':LQT test';
 		// Create a redirect
 		$r = Title::makeTitle( NS_USER_TALK, 'Redirect target' );
 		$this->updatePage( $r, 'blank' );

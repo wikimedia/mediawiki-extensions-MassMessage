@@ -2,7 +2,6 @@
 
 namespace MediaWiki\MassMessage\Job;
 
-use LqtDispatch;
 use MediaWiki\JobQueue\Job;
 use MediaWiki\Logging\ManualLogEntry;
 use MediaWiki\MassMessage\DedupeHelper;
@@ -15,7 +14,6 @@ use MediaWiki\MassMessage\PageMessage\PageMessageBuilderResult;
 use MediaWiki\MassMessage\Services;
 use MediaWiki\MassMessage\UrlHelper;
 use MediaWiki\MediaWikiServices;
-use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
 use MediaWiki\WikiMap\WikiMap;
@@ -271,15 +269,6 @@ class MassMessageJob extends Job {
 	 * @param string $subject
 	 * @return bool
 	 */
-	protected function addLQTThread( string $text, string $subject ): bool {
-		return $this->messageSender->addLQTThread( $this->title, $text, $subject, $this->getUser() );
-	}
-
-	/**
-	 * @param string $text
-	 * @param string $subject
-	 * @return bool
-	 */
 	protected function addFlowTopic( string $text, string $subject ): bool {
 		return $this->messageSender->addFlowTopic( $this->title, $text, $subject, $this->getUser() );
 	}
@@ -380,8 +369,6 @@ class MassMessageJob extends Job {
 		$targetLanguage = $targetPage->getPageLanguage();
 		$messageBuilder = new MessageBuilder();
 
-		$isLqtThreads = ExtensionRegistry::getInstance()->isLoaded( 'Liquid Threads' )
-			&& LqtDispatch::isLqtPage( $targetPage );
 		$isStructuredDiscussion = $targetPage->hasContentModel( 'flow-board' )
 			// But it can't be a Topic: page, see bug 71196
 			&& defined( 'NS_TOPIC' )
@@ -414,7 +401,7 @@ class MassMessageJob extends Job {
 		}
 
 		// If the page is using a different discussion system, handle it specially
-		if ( $isLqtThreads || $isStructuredDiscussion ) {
+		if ( $isStructuredDiscussion ) {
 			$subject = $messageBuilder->buildPlaintextSubject( $subject, $pageSubject );
 
 			if ( $subject === '' ) {
@@ -430,11 +417,7 @@ class MassMessageJob extends Job {
 				$originalTitle
 			);
 
-			if ( $isLqtThreads ) {
-				return $this->addLQTThread( $message, $subject );
-			} else {
-				return $this->addFlowTopic( $message, $subject );
-			}
+			return $this->addFlowTopic( $message, $subject );
 		}
 		$subject = $messageBuilder->buildSubject( $subject, $pageSubject, $targetLanguage );
 		$message = $messageBuilder->buildMessage( $message, $pageMessage, $targetLanguage,

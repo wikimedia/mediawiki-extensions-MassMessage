@@ -132,21 +132,6 @@ class MassMessageJobTest extends MassMessageTestCase {
 		);
 	}
 
-	public function testLQTMessageSending() {
-		$this->markTestSkipped( 'broken test, T217553' );
-
-		$proj = $this->getServiceContainer()->getContentLanguage()
-			// Output changes based on wikiname
-			->getFormattedNsText( NS_PROJECT );
-
-		$this->markTestSkippedIfExtensionNotLoaded( 'Liquid Threads' );
-		$target = Title::makeTitle( NS_PROJECT, 'LQT test' );
-		// $this->assertTrue( LqtDispatch::isLqtPage( $target ) );
-		// Check that it worked
-		[ $subject, ] = $this->simulateJob( $target );
-		$this->assertTrue( Title::makeTitle( NS_LQT_THREAD, $proj . ':LQT test/' . $subject )->exists() );
-	}
-
 	public function testOptOut() {
 		$fakejob = new MassMessageJob( Title::newMainPage(), [] );
 		$target = Title::makeTitle( NS_PROJECT, 'Opt out test page' );

@@ -99,32 +99,6 @@ class MessageSender {
 	 * @param User $user
 	 * @return bool
 	 */
-	public function addLQTThread(
-		Title $target,
-		string $message,
-		string $subject,
-		User $user
-	): bool {
-		$params = [
-			'action' => 'threadaction',
-			'threadaction' => 'newthread',
-			'talkpage' => $target,
-			'subject' => $subject,
-			'text' => $message,
-			'token' => $user->getEditToken()
-			// LQT will automatically mark the edit as bot if we're a bot, so don't set here
-		];
-
-		return (bool)$this->makeAPIRequest( $params, $user );
-	}
-
-	/**
-	 * @param Title $target
-	 * @param string $message
-	 * @param string $subject
-	 * @param User $user
-	 * @return bool
-	 */
 	public function addFlowTopic(
 		Title $target,
 		string $message,
@@ -174,7 +148,7 @@ class MessageSender {
 		$context = RequestContext::getMain();
 		// All further internal API requests will use the main
 		// RequestContext, so setting it here will fix it for
-		// all other internal uses, like how LQT does
+		// all other internal uses
 		$oldCUser = $context->getUser();
 		$oldCRequest = $context->getRequest();
 		$context->setUser( $ourUser );
