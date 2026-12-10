@@ -1,8 +1,28 @@
 {
 	"@metadata": {
 		"authors": [
-			"Fierodelveneto"
+			"Fierodelveneto",
+			"Vajotwo"
 		]
 	},
-	"apihelp-editmassmessagelist-summary": "Cànbia lista de consegna par mesaji masivi"
+	"apihelp-editmassmessagelist-summary": "Cànbia lista de consegna par mesaji masivi",
+	"apihelp-editmassmessagelist-param-spamlist": "Tìtoło de ła łista de invio da ajornar.",
+	"apihelp-editmassmessagelist-param-add": "Tìtołi da xontar a ła łista.",
+	"apihelp-editmassmessagelist-param-remove": "Tìtołi da cavar da ła łista.",
+	"apihelp-editmassmessagelist-param-description": "Descrision nova par ła łista de invio.",
+	"apihelp-editmassmessagelist-param-minor": "Se el canbio el ga da èsar segnà cofà minor inte ła cronołojia de ła łista.",
+	"apihelp-editmassmessagelist-param-watchlist": "Xonta o cava ła pàjina dai osservà speçałi de l’utensa corente sensa condision, dòpara łe preferense (ignorà pai bot) o łasa tute łe opsion de osservasion cofà che łe xe.",
+	"apihelp-editmassmessagelist-example-1": "Xonta [[User talk:Foo]] e [[Talk:Bar]] a ła łista de invio [[Example]] e cava [[Talk:Baz]] da ła łista",
+	"apihelp-editmassmessagelist-example-2": "Inpòsta ła descrision de ła łista de invio [[Example]] a «Servisi de invio FooBar»",
+	"apihelp-massmessage-summary": "Manda un mesajo a na łista de pàjine.",
+	"apihelp-massmessage-param-spamlist": "Pàjina che contien ła łista de łe pàjine dove łasar un mesajo.",
+	"apihelp-massmessage-param-subject": "Ojeto de’l mesajo.",
+	"apihelp-massmessage-param-message": "Testo de’l mesajo.",
+	"apihelp-massmessage-param-page-message": "Pàjina da mandar insieme a’l testo de’l mesajo.",
+	"apihelp-massmessage-example-1": "Manda un mesajo a ła łista in [[Signpost Spamlist]] co ojeto «Signpost novo» e testo «Łèxilo, par piaser».",
+	"apihelp-massmessage-example-2": "Manda un mesajo a ła łista in [[Signpost Spamlist]] co ojeto «Signpost novo» e co’l contenuto de ła pàjina «Help Page» cofà testo de’l mesajo.",
+	"apihelp-massmessage-example-3": "Manda un mesajo a ła łista in [[Signpost Spamlist]] co ojeto «Signpost novo» e testo «Łèxilo, par piaser», seguido da’l contenuto de ła pàjina «Help Page».",
+	"apihelp-query+mmcontent-summary": "Recupera ła descrision e i destinatari de na łista de invio",
+	"apihelp-query+mmcontent-example-1": "Recupera informasion so ła pàjina e ła łista de invio de [[Spam list]]",
+	"apierror-massmessage-invalidspamlist": "Ła łista de invio indicà no ła xe vàłida."
 }
