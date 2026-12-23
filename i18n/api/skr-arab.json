@@ -1,0 +1,27 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-editmassmessagelist-summary": "وݙے پیغام ترسیل فہرست وچ ترمیم کرو۔",
+	"apihelp-editmassmessagelist-param-spamlist": "تازہ کرݨ آلی ترسیل فہرست دا عنوان۔",
+	"apihelp-editmassmessagelist-param-add": "فہرست وچ شامل کرݨ آلے عنوان۔",
+	"apihelp-editmassmessagelist-param-remove": "فہرست توں ہٹاوݨ آلے عنوان۔",
+	"apihelp-editmassmessagelist-param-description": "ترسیل فہرست کیتے نویں وضاحت۔",
+	"apihelp-editmassmessagelist-param-minor": "آیا ترمیم کوں فہرست دی تاریخ وچ معمولی دے طور تے نشان زد کرݨا ہے۔",
+	"apihelp-editmassmessagelist-param-watchlist": "صفحے کُوں موجودہ صارف دی واچ لسٹ وچ بلا شرط شامل کرو یا کڈھ ݙیو، ترجیحات ورتو (گمنام صارفاں کیتے نظر انداز)، یا موجودہ حالت برقرار رکھو۔",
+	"apihelp-editmassmessagelist-example-1": "[[User talk:Foo]] تے [[Talk:Bar]] کوں ترسیل فہرست [[Example]] وچ جوڑو تے [[Talk:Baz]] کوں ایندے توں ہٹائو",
+	"apihelp-editmassmessagelist-example-2": "ترسیل فہرست [[Example]] دی وضاحت \"FooBar delivery services\" مقرر کرو",
+	"apihelp-massmessage-summary": "صفحیاں دی فہرست کوں پیغام بھیجو۔",
+	"apihelp-massmessage-param-spamlist": "او صفحہ جیندے وچ او صفحیاں دی فہرست ہے جنہاں تے پیغام چھوڑݨا ہے۔",
+	"apihelp-massmessage-param-subject": "پیغام دی موضوع سطر۔",
+	"apihelp-massmessage-param-message": "پیغام متن۔",
+	"apihelp-massmessage-param-page-message": "او صفحہ جیہڑا پیغام متن دے نال بھیجݨا ہے۔",
+	"apihelp-massmessage-example-1": "[[Signpost Spamlist]] تے فہرست کوں موضوع \"New Signpost\"، تے پیغام متن \"Please read it\" نال پیغام بھیجو۔ی توں بیان ورتے ویندن",
+	"apihelp-massmessage-example-2": "[[Signpost Spamlist]] تے فہرست کوں موضوع \"New Signpost\"، تے پیغام صفحہ \"Help Page\" دے مواد دے طور تے بھیجو۔",
+	"apihelp-massmessage-example-3": "[[Signpost Spamlist]] تے فہرست کوں موضوع \"New Signpost\"، تے پیغام متن \"Please read it\" نال بھیجو جیندے نال صفحہ \"Help Page\" دا مواد شامل ہووے۔",
+	"apihelp-query+mmcontent-summary": "سپیم فہرست دی وضاحت تے ہدف گھنو",
+	"apihelp-query+mmcontent-example-1": "[[Spam list]] دی صفحہ تے سپیم فہرست معلومات گھنو",
+	"apierror-massmessage-invalidspamlist": "مقررہ سپیم فہرست غلط ہے۔"
+}
