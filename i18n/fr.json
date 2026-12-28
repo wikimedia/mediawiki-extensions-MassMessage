@@ -5,6 +5,7 @@
 			"DavidL",
 			"Derugon",
 			"Element303",
+			"Escargot bleu",
 			"Gomoko",
 			"Ltrlg",
 			"Mahabarata",
@@ -67,6 +68,7 @@
 	"massmessage-hidden-comment": "<!-- Message envoyé par User:$1@$2 en utilisant la liste sur $3 -->",
 	"massmessage-optout-category": "Désinscrits de la livraison de messages",
 	"massmessage-badhtml": "Votre message semble contenir {{PLURAL:$2|une|des}} {{PLURAL:$2|balise|balises}} HTML mal {{PLURAL:$2|fermée|fermées}} : $1.",
+	"massmessage-refs-warning": "Ce message contient des balises <ref>, mais pas de liste de références. Ajoutez <references/>, {{Références discussion}} ou {{Références}} afin que les notes de bas de page s'affichent correctement.",
 	"massmessage-parse-badurl": "« $1 » n’est pas un site valide.",
 	"massmessage-parse-badpage": "« $1 » n’est pas un titre de page valide.",
 	"massmessage-parse-badspamlist": "« $1 » n’est pas une liste de pages valide.",
@@ -83,6 +85,7 @@
 	"logentry-massmessage-skipbadns": "La livraison de « $4 » à $3 a été sautée parce que la cible était dans un espace de noms qui ne peut pas recevoir de message",
 	"logentry-massmessage-skipoptout": "La livraison de « $4 » à $3 a été sautée parce que la cible a choisi de ne pas recevoir de messages",
 	"logentry-massmessage-skipnouser": "La livraison de « $4 » à $3 a été sautée parce que le compte utilisateur n’existe pas",
+	"logentry-massmessage-skiplocked": "L'envoi de « $4 » à $3 a été ignorée car le compte utilisateur est verrouillé.",
 	"massmessage-nextsteps": "[[Special:MassMessage|Envoyer un autre message]].",
 	"massmessage-content-pages": "Pages dans cette liste",
 	"massmessage-content-pagesonsite": "Pages sur $1 :",
@@ -159,6 +162,7 @@
 	"log-action-filter-massmessage-failure": "Échec de distribution d’un message en masse",
 	"log-action-filter-massmessage-skipoptout": "Cible omise à cause d’une désinscription",
 	"log-action-filter-massmessage-skipnouser": "Cible omise à cause d’un utilisateur cible inexistant",
+	"log-action-filter-massmessage-skiplocked": "Cible ignorée en raison d'un compte verrouillé",
 	"log-action-filter-massmessage-skipbadns": "Cible omise à cause d’un espace de noms interdit",
 	"massmessage-linter-error": "Erreur constatée : $1"
 }
