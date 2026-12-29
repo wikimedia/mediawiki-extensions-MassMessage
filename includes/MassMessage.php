@@ -235,40 +235,42 @@ class MassMessage {
 	public static function getTimestampRegex() {
 		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
 
-		return $cache->getWithSetCallback(
-			$cache->makeKey( 'massmessage', 'timestamp' ),
-			$cache::TTL_WEEK,
-			static function () {
-				// Step 1: Get an exemplar timestamp
-				$title = Title::newMainPage();
-				$user = User::newFromName( 'Test' );
-				$options = new ParserOptions( $user );
+		$callback = static function () {
+			// Step 1: Get an exemplar timestamp
+			$title = Title::newMainPage();
+			$user = User::newFromName( 'Test' );
+			$options = new ParserOptions( $user );
 
-				$exemplarTimestamp =
-					MediaWikiServices::getInstance()->getParser()
-						->preSaveTransform( '~~~~~', $title, $user, $options );
+			$exemplarTimestamp =
+				MediaWikiServices::getInstance()->getParser()
+					->preSaveTransform( '~~~~~', $title, $user, $options );
 
-				// Step 2: Generalise it
-				// Trim off the timezone to replace at the end
-				$output = $exemplarTimestamp;
-				$tzRegex = '/\s*\(\w+\)\s*$/';
-				$output = preg_replace( $tzRegex, '', $output );
-				$output = preg_quote( $output, '/' );
-				$output = preg_replace( '/[^\d\W]+/u', '[^\d\W]+', $output );
-				$output = preg_replace( '/\d+/u', '\d+', $output );
+			// Step 2: Generalise it
+			// Trim off the timezone to replace at the end
+			$output = $exemplarTimestamp;
+			$tzRegex = '/\s*\(\w+\)\s*$/';
+			$output = preg_replace( $tzRegex, '', $output );
+			$output = preg_quote( $output, '/' );
+			$output = preg_replace( '/[^\d\W]+/u', '[^\d\W]+', $output );
+			$output = preg_replace( '/\d+/u', '\d+', $output );
 
-				$tzMatches = [];
-				if ( preg_match( $tzRegex, $exemplarTimestamp, $tzMatches ) ) {
-					$output .= preg_quote( $tzMatches[0] );
-				}
-
-				if ( !preg_match( "/$output/u", $exemplarTimestamp ) ) {
-					throw new LogicException( "Timestamp regex does not match exemplar" );
-				}
-
-				return "/$output/";
+			$tzMatches = [];
+			if ( preg_match( $tzRegex, $exemplarTimestamp, $tzMatches ) ) {
+				$output .= preg_quote( $tzMatches[0] );
 			}
-		);
+
+			if ( !preg_match( "/$output/u", $exemplarTimestamp ) ) {
+				throw new LogicException( "Timestamp regex does not match exemplar" );
+			}
+
+			return "/$output/";
+		};
+
+		return $cache->buildGetWithSetCallback()
+			->key( 'massmessage', 'timestamp' )
+			->keepForAWeek()
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**

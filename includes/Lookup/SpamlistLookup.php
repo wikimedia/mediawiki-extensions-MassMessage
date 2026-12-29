@@ -56,16 +56,16 @@ abstract class SpamlistLookup {
 		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
 
 		return $lookup->isCachable()
-			? $cache->getWithSetCallback(
-				$cache->makeKey(
+			? $cache->buildGetWithSetCallback()
+				->key(
 					'massmessage',
 					'targets',
 					$spamlist->getLatestRevId(),
 					$spamlist->getTouched()
-				),
-				$cache::TTL_HOUR,
-				$callback
-			)
+				)
+				->keepForAnHour()
+				->callback( $callback )
+				->fetch()
 			: $callback();
 	}
 

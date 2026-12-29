@@ -21,19 +21,21 @@ class DatabaseLookup {
 		$configHash = md5( implode( '|', $dbs ) );
 		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
 
-		return $cache->getWithSetCallback(
-			$cache->makeGlobalKey( 'massmessage', 'urltodb', $configHash ),
-			$cache::TTL_HOUR,
-			static function () use ( $dbs ) {
-				$mapping = [];
-				foreach ( $dbs as $dbname ) {
-					$url = WikiMap::getWiki( $dbname )->getCanonicalServer();
-					$site = UrlHelper::getBaseUrl( $url );
-					$mapping[$site] = $dbname;
-				}
-				return $mapping;
+		$callback = static function () use ( $dbs ) {
+			$mapping = [];
+			foreach ( $dbs as $dbname ) {
+				$url = WikiMap::getWiki( $dbname )->getCanonicalServer();
+				$site = UrlHelper::getBaseUrl( $url );
+				$mapping[$site] = $dbname;
 			}
-		);
+			return $mapping;
+		};
+
+		return $cache->buildGetWithSetCallback()
+			->globalKey( 'massmessage', 'urltodb', $configHash )
+			->keepForAnHour()
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**
